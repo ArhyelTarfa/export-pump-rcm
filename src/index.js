@@ -62,6 +62,10 @@ async function getSettings(db = pool) {
   return Object.fromEntries(r.rows.map((x) => [x.key, x.value]));
 }
 
+// The home address shows the sign-in page. On Vercel, vercel.json rewrites "/" to the page; this
+// redirect is the fallback if a request for "/" reaches the server anyway.
+app.get("/", (req, res) => res.redirect(302, "/index.html"));
+
 // Wait for the tables and starting data before any API call.
 app.use("/api", async (req, res, next) => {
   try {
