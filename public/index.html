@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export Pump RCM · Ogbele flowstation</title>
+  <link rel="icon" href="img/aradel-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/xlsx.bundle.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <form class="login-card" id="loginForm" autocomplete="on" novalidate>
+      <img src="img/aradel-logo.png" alt="Aradel Holdings">
+      <div>
+        <h1>Export Pump RCM</h1>
+        <p>Crude shipping pumps P-101A to P-101E, Ogbele flowstation</p>
+      </div>
+      <div class="field"><label for="liEmail">Email</label><input type="email" id="liEmail" autocomplete="username" required></div>
+      <div class="field"><label for="liPass">Password</label><input type="password" id="liPass" autocomplete="current-password" required></div>
+      <p class="form-err" id="liErr" role="alert"></p>
+      <button class="btn primary block" type="submit">Sign in</button>
+      <p class="small muted" id="liSlow" hidden>Still connecting. The first sign-in after a quiet spell can take a few seconds.</p>
+    </form>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <aside class="side">
+      <img class="logo" src="img/aradel-logo.png" alt="Aradel Holdings">
+      <div class="brand"><b>Export Pump RCM</b><span>Ogbele flowstation</span></div>
+      <a class="btn-log" href="#/round/new" id="ctaLog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Log a round
+      </a>
+      <nav id="nav" aria-label="Pages">
+        <a href="#/overview" data-r="overview">Overview</a>
+        <a href="#/trends" data-r="trends">Efficiency trends</a>
+        <a href="#/tests" data-r="tests">Volumetric tests</a>
+        <a href="#/checks" data-r="checks">Daily checks</a>
+        <a href="#/vibration" data-r="vibration">Vibration</a>
+        <a href="#/pumps" data-r="pumps">Pumps</a>
+        <a href="#/rcm" data-r="rcm">RCM worksheet</a>
+        <a href="#/export" data-r="export">Export data</a>
+        <a href="#/settings" data-r="settings" id="navSettings">Settings</a>
+      </nav>
+      <div class="side-foot">
+        <div class="who" id="who"></div>
+        <button class="btn" type="button" id="btnRefresh">Refresh data</button>
+        <button class="btn" type="button" id="btnOut">Sign out</button>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <div id="printArea"></div>
+  <dialog id="dlg"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="busy" hidden><div class="busy-box"><span class="spin"></span><span id="busyMsg">Loading data…</span></div></div>
+</body>
+</html>

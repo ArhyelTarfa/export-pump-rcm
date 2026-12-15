@@ -1,0 +1,27 @@
+{
+  "name": "export-pump-rcm",
+  "version": "1.0.0",
+  "description": "Export pump RCM web tool for P-101A to P-101E, Ogbele flowstation",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --env-file=.env src/index.js",
+    "start": "node src/index.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "xlsx-js-style": "^1.2.0"
+  }
+}
